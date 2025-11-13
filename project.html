@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Management System</title>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #89f7fe, #66a6ff);
+    margin: 0;
+    padding: 0;
+    color: #333;
+  }
+
+  header {
+    text-align: center;
+    background: linear-gradient(90deg, #ff758c, #ff7eb3);
+    padding: 25px;
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 30px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  h2 {
+    color: #4a148c;
+    text-align: center;
+    margin-bottom: 20px;
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  label {
+    font-weight: 600;
+  }
+
+  input, select, textarea {
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+  }
+
+  button {
+    background: linear-gradient(90deg, #8e24aa, #ff4081);
+    color: white;
+    border: none;
+    padding: 12px;
+    font-size: 1rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: 0.3s;
+    font-weight: bold;
+  }
+
+  button:hover {
+    background: linear-gradient(90deg, #6a1b9a, #d81b60);
+    transform: scale(1.05);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 25px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+
+  th, td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #ddd;
+  }
+
+  th {
+    background: #7b1fa2;
+    color: white;
+  }
+
+  tr:nth-child(even) {
+    background: #f3e5f5;
+  }
+
+  footer {
+    background: linear-gradient(90deg, #ff758c, #ff7eb3);
+    text-align: center;
+    padding: 15px;
+    color: white;
+    margin-top: 40px;
+    font-weight: 600;
+  }
+
+  .summary {
+    display: flex;
+    justify-content: space-around;
+    background: linear-gradient(90deg, #84fab0, #8fd3f4);
+    padding: 15px;
+    border-radius: 15px;
+    margin-top: 25px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+  }
+
+  .summary div {
+    text-align: center;
+  }
+
+  .summary h3 {
+    color: #4a148c;
+    margin-bottom: 5px;
+  }
+</style>
+</head>
+<body>
+
+<header>Project Management System</header>
+
+<div class="container">
+  <h2>Add New Project</h2>
+  <form id="projectForm">
+    <label>Project Name:</label>
+    <input type="text" id="pname" placeholder="Enter project name" required>
+
+    <label>Project Manager:</label>
+    <input type="text" id="pm" placeholder="Enter manager name" required>
+
+    <label>Status:</label>
+    <select id="status" required>
+      <option value="">-- Select Status --</option>
+      <option>Ongoing</option>
+      <option>Completed</option>
+      <option>Pending</option>
+    </select>
+
+    <label>Description:</label>
+    <textarea id="desc" rows="3" placeholder="Enter project description"></textarea>
+
+    <button type="submit">Add Project</button>
+  </form>
+
+  <h2 style="margin-top:30px;">📋 Project List</h2>
+  <table id="projectTable">
+    <thead>
+      <tr>
+        <th>Project Name</th>
+        <th>Manager</th>
+        <th>Status</th>
+        <th>Description</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Website Redesign</td>
+        <td>Ravi</td>
+        <td style="color:green;">Completed</td>
+        <td>Redesigned company homepage with new layout.</td>
+      </tr>
+      <tr>
+        <td>Mobile App UI</td>
+        <td>Vishnu</td>
+        <td style="color:orange;">Ongoing</td>
+        <td>Designing new app interface for e-commerce.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="summary" id="summaryBox">
+    <div>
+      <h3>Total Projects</h3>
+      <p id="totalCount">2</p>
+    </div>
+    <div>
+      <h3>Ongoing</h3>
+      <p id="ongoingCount">1</p>
+    </div>
+    <div>
+      <h3>Completed</h3>
+      <p id="completedCount">1</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  📍 Office: Tech Park, Chennai | ✉️ info@projecthub.com | ☎️ +91 7020508765
+</footer>
+
+<script>
+  const form = document.getElementById("projectForm");
+  const table = document.getElementById("projectTable").querySelector("tbody");
+  const totalCount = document.getElementById("totalCount");
+  const ongoingCount = document.getElementById("ongoingCount");
+  const completedCount = document.getElementById("completedCount");
+
+  function updateSummary() {
+    const rows = table.querySelectorAll("tr");
+    let total = rows.length;
+    let ongoing = 0;
+    let completed = 0;
+
+    rows.forEach(row => {
+      const status = row.cells[2].innerText.toLowerCase();
+      if (status.includes("ongoing")) ongoing++;
+      if (status.includes("completed")) completed++;
+    });
+
+    totalCount.textContent = total;
+    ongoingCount.textContent = ongoing;
+    completedCount.textContent = completed;
+  }
+
+  form.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const pname = document.getElementById("pname").value;
+    const pm = document.getElementById("pm").value;
+    const status = document.getElementById("status").value;
+    const desc = document.getElementById("desc").value;
+
+    const row = document.createElement("tr");
+    let color = status === "Completed" ? "green" : status === "Ongoing" ? "orange" : "red";
+
+    row.innerHTML = `
+      <td>${pname}</td>
+      <td>${pm}</td>
+      <td style="color:${color};">${status}</td>
+      <td>${desc}</td>
+    `;
+
+    table.appendChild(row);
+    form.reset();
+    updateSummary();
+    alert("✅ Project Added Successfully!");
+  });
+
+  updateSummary();
+</script>
+
+</body>
+</html>
